@@ -495,6 +495,9 @@ app.post("/api/internal/ebay/run-repricing", async (request, response) => {
 });
 
 async function runDueEbaySchedules() {
+  if (process.env.EBAY_SCHEDULED_PUBLISHING_PAUSED?.trim().toLowerCase() === "true") {
+    return { processed: 0, results: [], paused: true };
+  }
   const due = await cloudServices?.ebaySelling.dueSchedules(ebaySellEnvironment) ?? [];
   const results = [];
   for (const schedule of due) {

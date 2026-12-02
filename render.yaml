@@ -54,6 +54,8 @@ services:
         sync: false
       - key: EBAY_SCHEDULER_SECRET
         sync: false
+      - key: EBAY_SCHEDULED_PUBLISHING_PAUSED
+        value: "true"
       - key: THE_CARD_API_KEY
         sync: false
       - key: THE_CARD_API_MONTHLY_COST_CENTS
